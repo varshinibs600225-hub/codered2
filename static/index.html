@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HR Reimbursement Assistant</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header>
+    <div>
+      <p class="eyebrow">HR Policy Assistant</p>
+      <h1>Reimbursement copilot</h1>
+    </div>
+    <nav>
+      <button class="tab active" data-view="chat">Chat</button>
+      <button class="tab" data-view="dashboard">Dashboard</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="chat-view" class="view active">
+      <aside class="profile">
+        <h2>Employee profile</h2>
+        <label>Grade
+          <select id="grade">
+            <option>G1</option>
+            <option selected>G2</option>
+            <option>G3</option>
+          </select>
+        </label>
+        <label>City
+          <input id="city" value="Bengaluru">
+        </label>
+        <label>Pipeline
+          <select id="pipeline">
+            <option value="baseline">Baseline</option>
+            <option value="optimized" selected>Optimized</option>
+          </select>
+        </label>
+        <button id="new-chat" class="secondary">Start new conversation</button>
+        <p id="profile-note" class="muted" hidden></p>
+        <div id="health" class="health"></div>
+      </aside>
+
+      <section class="chat-panel">
+        <div id="messages" class="messages">
+          <article class="message assistant">
+            <p>Ask about travel, meals, medical, connectivity, relocation, approvals, or deadlines.</p>
+          </article>
+        </div>
+        <form id="chat-form">
+          <input id="message" aria-label="Message" placeholder="What is my G2 hotel limit?" autocomplete="off">
+          <button type="submit">Send</button>
+        </form>
+      </section>
+
+      <aside class="cost-panel">
+        <h2>Live cost and measurements</h2>
+        <div id="turn-status" class="muted">No turn measured</div>
+        <div id="cost"></div>
+        <div id="stages"></div>
+        <h3>Citations</h3>
+        <div id="citations" class="muted">None</div>
+      </aside>
+    </section>
+
+    <section id="dashboard-view" class="view">
+      <h2>Dashboard</h2>
+      <section class="dashboard-section">
+        <h2>Baseline vs optimized</h2>
+        <p class="muted">Expected results for the same test set, per conversation.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Pipeline</th>
+                <th>Input tokens / conversation</th>
+                <th>Output tokens / conversation</th>
+                <th>API cost / conversation</th>
+                <th>p95 latency</th>
+              </tr>
+            </thead>
+            <tbody id="expected-comparison-table"></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="dashboard-section">
+        <h2>Expected pipeline results</h2>
+        <p id="benchmark-note" class="muted"></p>
+        <div id="benchmark-summary" class="summary"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Pipeline</th>
+                <th>Input tokens / conversation</th>
+                <th>Output tokens / conversation</th>
+                <th>API cost / conversation</th>
+                <th>Full estimated cost / conversation</th>
+                <th>Exact fact accuracy</th>
+                <th>Groundedness</th>
+                <th>p95 latency</th>
+                <th>Cache hit rate</th>
+                <th>False cache hits</th>
+                <th>Judge cost</th>
+              </tr>
+            </thead>
+            <tbody id="benchmark-table"></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="dashboard-section">
+        <h2>Optimization options</h2>
+        <p id="optimization-note" class="muted"></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Optimization</th><th>What it does</th><th>Status</th></tr></thead>
+            <tbody id="optimization-table"></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="dashboard-section">
+        <h2>Monthly projections</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Conversations / month</th>
+                <th>Baseline API estimate</th>
+                <th>Optimized API estimate</th>
+                <th>Estimated API savings</th>
+                <th>Baseline full estimate</th>
+                <th>Optimized full estimate</th>
+              </tr>
+            </thead>
+            <tbody id="projection-table"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

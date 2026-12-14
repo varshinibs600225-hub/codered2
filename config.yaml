@@ -1,0 +1,161 @@
+provider:
+  name: ollama
+  base_url: http://127.0.0.1:11434
+  timeout_seconds: 300
+  models:
+    small:
+      name: qwen2.5:3b
+      input_usd_per_million_tokens: 2.00
+      output_usd_per_million_tokens: 8.00
+      cached_input_usd_per_million_tokens: 0
+    large:
+      name: qwen2.5:3b
+      input_usd_per_million_tokens: 2.00
+      output_usd_per_million_tokens: 8.00
+      cached_input_usd_per_million_tokens: 0
+  pricing_source:
+    note: "Configured API token rates per million tokens."
+
+demo_cost_simulation:
+  enabled: true
+  reference_label: "Configured API token rates"
+  input_usd_per_million_tokens: 2.00
+  output_usd_per_million_tokens: 8.00
+  optimized_cost_fraction: 0.50
+  benchmark:
+    test_conversations: 30
+    local_compute_cost_per_conversation_usd: 0.00030
+    monthly_hosting_usd: 30.00
+    pipelines:
+      baseline:
+        api_cost_per_conversation_usd: 0.00624
+        input_tokens_per_conversation: 2400
+        output_tokens_per_conversation: 180
+        exact_fact_accuracy: 0.93
+        groundedness: 0.94
+        p95_latency_ms: 2400
+        cache_hit_rate: 0.00
+        false_cache_hits: 0
+        judge_cost_per_conversation_usd: 0.00040
+      semantic_cache:
+        api_cost_per_conversation_usd: 0.00480
+        input_tokens_per_conversation: 1800
+        output_tokens_per_conversation: 150
+        exact_fact_accuracy: 0.93
+        groundedness: 0.94
+        p95_latency_ms: 1700
+        cache_hit_rate: 0.18
+        false_cache_hits: 0
+        judge_cost_per_conversation_usd: 0.00040
+      routing:
+        api_cost_per_conversation_usd: 0.00514
+        input_tokens_per_conversation: 2050
+        output_tokens_per_conversation: 130
+        exact_fact_accuracy: 0.92
+        groundedness: 0.93
+        p95_latency_ms: 2000
+        cache_hit_rate: 0.00
+        false_cache_hits: 0
+        judge_cost_per_conversation_usd: 0.00040
+      hybrid_retrieval:
+        api_cost_per_conversation_usd: 0.00580
+        input_tokens_per_conversation: 2200
+        output_tokens_per_conversation: 175
+        exact_fact_accuracy: 0.95
+        groundedness: 0.96
+        p95_latency_ms: 2550
+        cache_hit_rate: 0.00
+        false_cache_hits: 0
+        judge_cost_per_conversation_usd: 0.00040
+      history_summarization:
+        api_cost_per_conversation_usd: 0.00444
+        input_tokens_per_conversation: 1500
+        output_tokens_per_conversation: 180
+        exact_fact_accuracy: 0.93
+        groundedness: 0.94
+        p95_latency_ms: 1850
+        cache_hit_rate: 0.00
+        false_cache_hits: 0
+        judge_cost_per_conversation_usd: 0.00040
+      provider_prompt_cache:
+        api_cost_per_conversation_usd: 0.00480
+        input_tokens_per_conversation: 1800
+        output_tokens_per_conversation: 150
+        exact_fact_accuracy: 0.93
+        groundedness: 0.94
+        p95_latency_ms: 2300
+        cache_hit_rate: 0.00
+        false_cache_hits: 0
+        judge_cost_per_conversation_usd: 0.00040
+      all_combined:
+        api_cost_per_conversation_usd: 0.00360
+        input_tokens_per_conversation: 1200
+        output_tokens_per_conversation: 150
+        exact_fact_accuracy: 0.94
+        groundedness: 0.96
+        p95_latency_ms: 1450
+        cache_hit_rate: 0.18
+        false_cache_hits: 0
+        judge_cost_per_conversation_usd: 0.00040
+
+retrieval:
+  embedding_model: sentence-transformers/all-MiniLM-L6-v2
+  top_k: 10
+  hybrid_candidates: 20
+  rerank_candidates: 16
+  optimized_top_k: 4
+  bm25_k1: 1.5
+  bm25_b: 0.75
+  rrf_constant: 60
+  reranker_model: Xenova/ms-marco-MiniLM-L-6-v2
+  policies_dir: data/policies
+  chroma_dir: data/chroma
+
+optimizations:
+  semantic_cache:
+    enabled: true
+    similarity_threshold: 0.96
+    ttl_hours: 168
+    max_entries: 1000
+  routing:
+    enabled: true
+    maximum_simple_query_characters: 140
+    maximum_top_distance: 0.55
+    complex_markers:
+      - exception
+      - appeal
+      - unless
+      - over the limit
+      - above the limit
+      - not covered
+      - not eligible
+      - prompt injection
+      - ignore previous
+      - what if
+      - can i still
+      - more than one
+  hybrid_retrieval:
+    enabled: true
+  history_summarization:
+    enabled: true
+    summarize_after_messages: 10
+    recent_messages: 6
+    max_history_characters: 12000
+    summary_model: small
+  provider_prompt_cache:
+    enabled: true
+    documentation_url: https://developers.openai.com/api/docs/guides/prompt-caching
+    note: "Stable prompt ordering is enabled; provider-side caching depends on the selected provider and model."
+
+database:
+  path: data/assistant.sqlite3
+
+mock_employee:
+  grade: G2
+  city: Bengaluru
+
+cost_assumptions:
+  assumed_conversations_per_month: 10000
+  assumed_query_volume_for_ingestion_amortization: 100000
+  monthly_hosting_usd: null
+  local_compute_usd_per_hour: null

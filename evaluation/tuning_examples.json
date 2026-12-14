@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "examples": [
+    {
+      "id": "tune-lodging-grade",
+      "employee": {"grade": "G1", "city": "Delhi"},
+      "turns": [
+        {"question": "What is my hotel cap?", "target_facts": {"amounts": ["INR 4,000"]}}
+      ]
+    },
+    {
+      "id": "tune-expense-date",
+      "employee": {"grade": "G2", "city": "Pune"},
+      "turns": [
+        {"question": "Can I claim this hotel bill?", "target_behavior": "Ask for category details, amount, and date if missing."}
+      ]
+    },
+    {
+      "id": "tune-no-policy-coverage",
+      "employee": {"grade": "G3", "city": "Chennai"},
+      "turns": [
+        {"question": "Does the policy pay home rent?", "target_behavior": "Say the policy set does not cover this; do not infer coverage."}
+      ]
+    }
+  ]
+}

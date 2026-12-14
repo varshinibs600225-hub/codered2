@@ -1,0 +1,14 @@
+.env
+__pycache__/
+.pytest_cache/
+.venv/
+*.py[cod]
+data/assistant.sqlite3
+data/assistant.sqlite3-shm
+data/assistant.sqlite3-wal
+data/chroma/
+data/embedding_models/
+data/evaluation_*.sqlite3
+data/evaluation_*.sqlite3-*
+data/evaluation_chroma/
+data/evaluations/
